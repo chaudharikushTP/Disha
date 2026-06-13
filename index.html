@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Kush 💕 Disha</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap');
+
+:root {
+  --blush:    #FFD6E0;
+  --petal:    #FF9DC2;
+  --rose:     #FF6BA8;
+  --lavender: #EAD7FF;
+  --lilac:    #C49BE8;
+  --violet:   #9B6BC9;
+  --cream:    #FFF9F5;
+  --peach:    #FFE8D6;
+  --mint:     #C3F0DC;
+  --sky:      #CBE8FF;
+  --gold:     #FFD97D;
+  --ink:      #3D2352;
+  --soft-ink: #7A5490;
+  --white-glass: rgba(255,255,255,0.55);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ── ANIMATED GRADIENT BG ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -3;
+  background: linear-gradient(135deg,
+    #fff0f6 0%, #f5e8ff 25%, #ffe8f5 50%, #e8f5ff 75%, #f0ffe8 100%);
+  background-size: 400% 400%;
+  animation: bgShift 12s ease infinite;
+}
+@keyframes bgShift {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* ── DOODLE CANVAS ── */
+#doodle-bg { position:fixed;inset:0;z-index:-2;pointer-events:none; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: rgba(255,248,252,0.75);
+  backdrop-filter: blur(18px);
+  border-bottom: 2.5px dashed var(--petal);
+}
+.nav-logo {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.1rem,3vw,1.5rem);
+  font-weight: 700;
+  color: var(--rose);
+  letter-spacing: 1px;
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-links {
+  display: flex; gap: clamp(0.5rem,2vw,1.5rem); list-style: none;
+}
+.nav-links a {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(0.9rem,2.2vw,1.15rem);
+  font-weight: 600;
+  color: var(--soft-ink);
+  text-decoration: none;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+.nav-links a:hover {
+  background: var(--blush);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.hamburger {
+  display: none;
+  flex-direction: column; gap:5px; cursor:pointer; padding:4px;
+}
+.hamburger span {
+  display:block; width:24px; height:2.5px;
+  background: var(--violet); border-radius:4px;
+  transition:all 0.3s;
+}
+.mobile-menu {
+  display:none;
+  position:fixed; top:62px; left:0; right:0; z-index:199;
+  background: rgba(255,248,252,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 2px dashed var(--petal);
+  padding: 1rem;
+  flex-direction:column; gap:0.5rem;
+}
+.mobile-menu.open { display:flex; }
+.mobile-menu a {
+  font-family:'Caveat',cursive; font-size:1.3rem; font-weight:600;
+  color:var(--ink); text-decoration:none; padding:0.6rem 1rem;
+  border-radius:12px; transition:background 0.2s;
+  display:flex; align-items:center; gap:10px;
+}
+.mobile-menu a:hover { background:var(--blush); }
+
+/* ── SECTIONS ── */
+section {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: clamp(5rem,10vw,7rem) clamp(1rem,4vw,3rem) clamp(3rem,6vw,5rem);
+  position: relative;
+}
+
+/* ── HERO ── */
+#hero { perspective: 1000px; overflow: hidden; }
+
+.hero-scene {
+  transform-style: preserve-3d;
+  animation: heroFloat 7s ease-in-out infinite;
+  width: 100%; max-width: 680px;
+}
+@keyframes heroFloat {
+  0%,100% { transform: rotateX(2deg) rotateY(-2deg) translateY(0); }
+  50%      { transform: rotateX(-2deg) rotateY(2deg) translateY(-18px); }
+}
+
+.hero-card {
+  background: var(--white-glass);
+  border: 3px solid var(--petal);
+  border-radius: clamp(20px,4vw,32px);
+  padding: clamp(2rem,5vw,3.5rem) clamp(1.5rem,5vw,3.5rem);
+  text-align: center;
+  backdrop-filter: blur(24px);
+  box-shadow:
+    8px 8px 0 var(--blush),
+    16px 16px 0 rgba(255,172,199,0.2),
+    0 40px 80px rgba(180,80,180,0.12);
+  position: relative;
+  transform: translateZ(30px);
+}
+.hero-card::before {
+  content:'';
+  position:absolute; inset:-3px; border-radius:calc(clamp(20px,4vw,32px) + 3px);
+  background: linear-gradient(135deg,var(--petal),var(--lilac),var(--mint),var(--petal));
+  background-size:300% 300%;
+  z-index:-1;
+  animation: borderSpin 5s ease infinite;
+}
+@keyframes borderSpin {
+  0%   { background-position:0% 50%; }
+  50%  { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+.hero-names {
+  font-family:'Caveat',cursive;
+  font-size:clamp(1rem,3vw,1.2rem);
+  color:var(--lilac); letter-spacing:4px;
+  text-transform:uppercase; margin-bottom:1rem;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.hero-title {
+  font-family:'Caveat',cursive;
+  font-size:clamp(2.4rem,7vw,5rem);
+  font-weight:700; line-height:1.15;
+  color:var(--ink); margin-bottom:1rem;
+}
+.hero-title .pop {
+  color:var(--rose);
+  display:inline-block;
+  animation:popWiggle 3s ease-in-out infinite;
+  filter:drop-shadow(0 2px 8px rgba(255,107,168,0.4));
+}
+@keyframes popWiggle {
+  0%,100%{transform:rotate(-2deg) scale(1);}
+  50%{transform:rotate(2deg) scale(1.05);}
+}
+.hero-sub {
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.1rem,2.5vw,1.4rem);
+  color:var(--soft-ink); margin-bottom:2rem; line-height:1.6;
+}
+.btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.1rem,2.5vw,1.4rem);
+  font-weight:700; color:#fff;
+  background:linear-gradient(135deg,var(--rose),var(--violet));
+  border:none; border-radius:50px;
+  padding:clamp(0.7rem,2vw,1rem) clamp(1.5rem,4vw,2.5rem);
+  cursor:pointer;
+  box-shadow:4px 4px 0 var(--ink), 0 12px 30px rgba(180,80,180,0.3);
+  transition:all 0.2s;
+  text-decoration:none;
+  touch-action:manipulation;
+}
+.btn-primary:hover {
+  transform:translate(-3px,-3px);
+  box-shadow:7px 7px 0 var(--ink), 0 18px 40px rgba(180,80,180,0.4);
+}
+.btn-primary:active { transform:translate(1px,1px); box-shadow:2px 2px 0 var(--ink); }
+
+/* ── SECTION HEADERS ── */
+.sec-eyebrow {
+  font-family:'Caveat',cursive;
+  font-size:clamp(0.9rem,2vw,1.1rem);
+  color:var(--lilac); letter-spacing:4px;
+  text-transform:uppercase; text-align:center;
+  margin-bottom:0.6rem;
+}
+.sec-title {
+  font-family:'Caveat',cursive;
+  font-size:clamp(2rem,5vw,3.5rem);
+  font-weight:700; color:var(--ink);
+  text-align:center; margin-bottom:0.5rem;
+  position:relative; display:inline-block;
+}
+.sec-title::after {
+  content:'';
+  position:absolute; bottom:-10px; left:0; right:0; height:5px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='10'%3E%3Cpath d='M0 5 Q25 1 50 5 Q75 9 100 5 Q125 1 150 5 Q175 9 200 5' stroke='%23FF9DC2' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center;
+}
+.header-group { text-align:center; margin-bottom:clamp(2rem,4vw,3rem); }
+
+/* ── REASONS ── */
+#reasons {}
+.reasons-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:clamp(1rem,2vw,1.8rem);
+  width:100%; max-width:1000px;
+}
+@media(max-width:768px){ .reasons-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:480px){ .reasons-grid{grid-template-columns:1fr;} }
+
+.reason-card {
+  background:var(--white-glass);
+  border-radius:clamp(16px,3vw,24px);
+  border:2.5px solid var(--blush);
+  padding:clamp(1.2rem,3vw,2rem) clamp(1rem,2.5vw,1.6rem);
+  text-align:center;
+  cursor:default;
+  transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  transform-style:preserve-3d;
+  backdrop-filter:blur(16px);
+  box-shadow:0 8px 24px rgba(180,80,200,0.07);
+}
+.reason-card:nth-child(1){border-color:var(--petal); background:rgba(255,214,224,0.3);}
+.reason-card:nth-child(2){border-color:var(--lilac); background:rgba(234,215,255,0.3);}
+.reason-card:nth-child(3){border-color:var(--gold);  background:rgba(255,217,125,0.2);}
+.reason-card:nth-child(4){border-color:var(--mint);  background:rgba(195,240,220,0.3);}
+.reason-card:nth-child(5){border-color:var(--sky);   background:rgba(203,232,255,0.3);}
+.reason-card:nth-child(6){border-color:var(--petal); background:rgba(255,214,224,0.3);}
+
+.reason-card:hover {
+  transform:translateY(-10px) rotateX(5deg) scale(1.03);
+  box-shadow:5px 5px 0 rgba(0,0,0,0.08), 0 20px 40px rgba(180,80,200,0.15);
+}
+@media(hover:none){
+  .reason-card:active{transform:scale(0.97);}
+}
+
+.reason-icon {
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 1rem;
+  animation:iconFloat 2.5s ease-in-out infinite;
+}
+.reason-card:nth-child(2n) .reason-icon{animation-delay:0.5s;}
+.reason-card:nth-child(3n) .reason-icon{animation-delay:1s;}
+@keyframes iconFloat {
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-8px) scale(1.08);}
+}
+.reason-card h3 {
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.2rem,2.5vw,1.5rem);
+  font-weight:700; color:var(--ink); margin-bottom:0.5rem;
+}
+.reason-card p {
+  font-size:clamp(0.82rem,1.8vw,0.95rem);
+  color:var(--soft-ink); line-height:1.65;
+}
+
+/* ── LETTER ── */
+#letter {}
+.letter-wrap {
+  width:100%; max-width:660px; perspective:800px;
+  margin-top:clamp(1.5rem,4vw,3rem);
+}
+.letter-envelope {
+  background:rgba(255,255,255,0.72);
+  border-radius:clamp(16px,3vw,24px);
+  border:3px solid var(--petal);
+  padding:clamp(2.5rem,5vw,3.5rem) clamp(1.5rem,5vw,3rem);
+  position:relative;
+  backdrop-filter:blur(24px);
+  box-shadow:6px 6px 0 var(--blush), 0 30px 60px rgba(180,80,200,0.1);
+  animation:letterSway 6s ease-in-out infinite;
+}
+@keyframes letterSway {
+  0%,100%{transform:rotate(-0.8deg) translateY(0);}
+  50%{transform:rotate(0.8deg) translateY(-8px);}
+}
+.letter-seal {
+  position:absolute; top:-28px; left:50%; transform:translateX(-50%);
+  animation:sealPop 2.5s ease-in-out infinite;
+}
+@keyframes sealPop {
+  0%,100%{transform:translateX(-50%) scale(1) rotate(-5deg);}
+  50%{transform:translateX(-50%) scale(1.15) rotate(5deg);}
+}
+.letter-lines {
+  position:absolute; inset:clamp(2.5rem,5vw,3.5rem) clamp(1.5rem,5vw,3rem);
+  background-image:repeating-linear-gradient(
+    to bottom,transparent 0,transparent 38px,
+    rgba(255,172,199,0.25) 38px,rgba(255,172,199,0.25) 40px);
+  border-radius:10px; pointer-events:none;
+}
+.letter-text {
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.1rem,2.5vw,1.35rem);
+  line-height:2; color:var(--ink); position:relative;
+}
+.letter-text .dear {
+  font-size:clamp(1.3rem,3vw,1.7rem); font-weight:700;
+  color:var(--rose); display:block; margin-bottom:1rem;
+}
+.letter-text .sign-off {
+  margin-top:1.5rem;
+  font-size:clamp(1.2rem,2.5vw,1.5rem);
+  font-weight:700; color:var(--lilac); display:block;
+}
+
+/* ── PROPOSAL ── */
+#proposal { text-align:center; }
+.proposal-wrap {
+  display:flex; flex-direction:column; align-items:center;
+  gap:clamp(1.5rem,4vw,2.5rem); width:100%; max-width:700px;
+}
+.big-question {
+  font-family:'Caveat',cursive;
+  font-size:clamp(2.8rem,9vw,6rem);
+  font-weight:700; color:var(--ink); text-align:center;
+  animation:questionPop 3.5s ease-in-out infinite;
+  filter:drop-shadow(0 4px 16px rgba(255,107,168,0.3));
+  line-height:1.2;
+}
+@keyframes questionPop {
+  0%,100%{transform:scale(1) rotate(-1deg);}
+  50%{transform:scale(1.04) rotate(1deg);}
+}
+.proposal-sub {
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.1rem,2.5vw,1.4rem);
+  color:var(--soft-ink); text-align:center;
+}
+.btns-row {
+  display:flex; gap:clamp(1rem,3vw,1.5rem);
+  flex-wrap:wrap; justify-content:center;
+}
+.btn-yes {
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.2rem,3vw,1.6rem);
+  font-weight:700; color:#fff;
+  background:linear-gradient(135deg,#FF6BA8,#9B6BC9);
+  border:none; border-radius:50px;
+  padding:clamp(0.8rem,2vw,1rem) clamp(2rem,4vw,3rem);
+  cursor:pointer;
+  box-shadow:4px 4px 0 var(--ink), 0 12px 30px rgba(255,107,168,0.35);
+  transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  display:inline-flex; align-items:center; gap:8px;
+  touch-action:manipulation;
+}
+.btn-yes:hover {
+  transform:translate(-3px,-3px) scale(1.05);
+  box-shadow:7px 7px 0 var(--ink), 0 18px 40px rgba(255,107,168,0.5);
+}
+.btn-yes:active{transform:translate(1px,1px); box-shadow:2px 2px 0 var(--ink);}
+.btn-no {
+  font-family:'Caveat',cursive;
+  font-size:clamp(1rem,2.5vw,1.35rem);
+  font-weight:700;
+  background:rgba(255,255,255,0.7);
+  color:var(--soft-ink);
+  border:2.5px dashed var(--lilac);
+  border-radius:50px;
+  padding:clamp(0.8rem,2vw,1rem) clamp(1.5rem,3vw,2.5rem);
+  cursor:pointer;
+  box-shadow:3px 3px 0 var(--lilac);
+  transition:all 0.15s;
+  display:inline-flex; align-items:center; gap:8px;
+  touch-action:manipulation;
+}
+
+/* ── YES OVERLAY ── */
+#yes-overlay {
+  display:none; position:fixed; inset:0; z-index:500;
+  background:rgba(255,240,250,0.94);
+  backdrop-filter:blur(20px);
+  flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:2rem;
+}
+#yes-overlay.show{display:flex; animation:overlayIn 0.5s ease;}
+@keyframes overlayIn{
+  from{opacity:0;transform:scale(0.94);}
+  to{opacity:1;transform:scale(1);}
+}
+.yes-big { font-family:'Caveat',cursive; font-weight:700; color:var(--ink);
+  font-size:clamp(2.5rem,8vw,5.5rem); margin:1rem 0;
+  animation:yesBounce 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes yesBounce{from{transform:scale(0);}to{transform:scale(1);}}
+.yes-sub { font-family:'Caveat',cursive; font-size:clamp(1.2rem,3vw,1.8rem);
+  color:var(--soft-ink); margin-bottom:2rem; }
+.btn-close {
+  font-family:'Caveat',cursive; font-size:1.1rem;
+  background:none; border:2px dashed var(--lilac); border-radius:30px;
+  color:var(--soft-ink); padding:0.6rem 2rem; cursor:pointer;
+  transition:all 0.2s; touch-action:manipulation;
+}
+.btn-close:hover{background:var(--lavender);}
+
+/* ── FOOTER ── */
+footer {
+  text-align:center; padding:clamp(1.5rem,4vw,2.5rem);
+  font-family:'Caveat',cursive;
+  font-size:clamp(1rem,2.5vw,1.3rem);
+  color:var(--soft-ink);
+  border-top:2px dashed var(--petal);
+}
+
+/* ── FLOATING HEARTS ── */
+.float-h {
+  position:fixed; pointer-events:none;
+  animation:flyUp 4s ease-in forwards; z-index:400;
+}
+@keyframes flyUp {
+  0%{opacity:1;transform:translateY(0) scale(1) rotate(0deg);}
+  100%{opacity:0;transform:translateY(-85vh) scale(0.3) rotate(40deg);}
+}
+
+/* ── REVEAL ── */
+.reveal {
+  opacity:0; transform:translateY(36px);
+  transition:opacity 0.75s ease, transform 0.75s cubic-bezier(0.34,1.2,0.64,1);
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--petal);border-radius:3px;}
+
+/* ── MOBILE TWEAKS ── */
+@media(max-width:600px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero-title{line-height:1.2;}
+}
+@media(min-width:601px){
+  .hamburger{display:none;}
+  .mobile-menu{display:none!important;}
+}
+
+/* ── STAR TRAIL (cursor) ── */
+.star-trail {
+  position:fixed; pointer-events:none; z-index:350;
+  border-radius:50%; animation:starFade 0.7s ease forwards;
+}
+@keyframes starFade {
+  from{opacity:0.8; transform:scale(1);}
+  to{opacity:0; transform:scale(0);}
+}
+</style>
+</head>
+<body>
+
+<canvas id="doodle-bg"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 21C12 21 3 14.5 3 8.5C3 5.42 5.42 3 8.5 3C10.24 3 11.78 3.83 12 5C12.22 3.83 13.76 3 15.5 3C18.58 3 21 5.42 21 8.5C21 14.5 12 21 12 21Z" fill="#FF9DC2" stroke="#FF6BA8" stroke-width="1.5"/>
+      <path d="M8 8.5C8 7.5 8.9 7 9.5 7" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    Kush ♡ Disha
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#reasons">Why You</a></li>
+    <li><a href="#letter">My Letter</a></li>
+    <li><a href="#proposal">The Question</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero"     onclick="closeMenu()"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="#FF9DC2"/></svg> Home</a>
+  <a href="#reasons"  onclick="closeMenu()"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 21C12 21 3 14.5 3 8.5C3 5.42 5.42 3 8.5 3C10.24 3 11.78 3.83 12 5C12.22 3.83 13.76 3 15.5 3C18.58 3 21 5.42 21 8.5C21 14.5 12 21 12 21Z" fill="#FF9DC2"/></svg> Why You</a>
+  <a href="#letter"   onclick="closeMenu()"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="#EAD7FF" stroke="#C49BE8" stroke-width="1.5"/><path d="M3 7l9 6 9-6" stroke="#9B6BC9" stroke-width="1.5"/></svg> My Letter</a>
+  <a href="#proposal" onclick="closeMenu()"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#FFD97D" stroke="#E8A800" stroke-width="1.5"/><path d="M8 12l3 3 5-5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> The Question</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-scene">
+    <div class="hero-card">
+      <div class="hero-names">
+        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21C12 21 3 14.5 3 8.5C3 5.42 5.42 3 8.5 3C10.24 3 11.78 3.83 12 5C12.22 3.83 13.76 3 15.5 3C18.58 3 21 5.42 21 8.5C21 14.5 12 21 12 21Z" fill="#FFACC7" stroke="#FF9DC2" stroke-width="1.5"/></svg>
+        kush &amp; disha
+        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21C12 21 3 14.5 3 8.5C3 5.42 5.42 3 8.5 3C10.24 3 11.78 3.83 12 5C12.22 3.83 13.76 3 15.5 3C18.58 3 21 5.42 21 8.5C21 14.5 12 21 12 21Z" fill="#FFACC7" stroke="#FF9DC2" stroke-width="1.5"/></svg>
+      </div>
+      <h1 class="hero-title">
+        Hey, <span class="pop">Disha</span> —<br>
+        Kush wrote<br>this for you
+        <svg style="display:inline;vertical-align:middle;margin-left:4px" width="clamp(32px,6vw,48px)" height="clamp(32px,6vw,48px)" viewBox="0 0 48 48">
+          <!-- doodle flower -->
+          <circle cx="24" cy="24" r="6" fill="#FFD97D" stroke="#E8A800" stroke-width="2"/>
+          <ellipse cx="24" cy="10" rx="5" ry="8" fill="#FFB3C6" stroke="#FF9DC2" stroke-width="1.5"/>
+          <ellipse cx="24" cy="38" rx="5" ry="8" fill="#FFB3C6" stroke="#FF9DC2" stroke-width="1.5"/>
+          <ellipse cx="10" cy="24" rx="8" ry="5" fill="#FFB3C6" stroke="#FF9DC2" stroke-width="1.5"/>
+          <ellipse cx="38" cy="24" rx="8" ry="5" fill="#FFB3C6" stroke="#FF9DC2" stroke-width="1.5"/>
+          <ellipse cx="14" cy="14" rx="5" ry="7" fill="#FFACC7" stroke="#FF9DC2" stroke-width="1.5" transform="rotate(-45 14 14)"/>
+          <ellipse cx="34" cy="14" rx="5" ry="7" fill="#FFACC7" stroke="#FF9DC2" stroke-width="1.5" transform="rotate(45 34 14)"/>
+          <ellipse cx="14" cy="34" rx="5" ry="7" fill="#FFACC7" stroke="#FF9DC2" stroke-width="1.5" transform="rotate(45 14 34)"/>
+          <ellipse cx="34" cy="34" rx="5" ry="7" fill="#FFACC7" stroke="#FF9DC2" stroke-width="1.5" transform="rotate(-45 34 34)"/>
+        </svg>
+      </h1>
+      <p class="hero-sub">Scroll down — I have something<br>important to tell you ✦</p>
+      <a href="#reasons" class="btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 21C12 21 3 14.5 3 8.5A5.5 5.5 0 0 1 8.5 3c1.74 0 3.28.83 3.5 2C12.22 3.83 13.76 3 15.5 3A5.5 5.5 0 0 1 21 8.5C21 14.5 12 21 12 21Z" fill="white" opacity="0.8"/></svg>
+        Take me there
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── REASONS ── -->
+<section id="reasons">
+  <div class="header-group">
+    <p class="sec-eyebrow reveal">✦ from my heart ✦</p>
+    <h2 class="sec-title reveal">Why I adore you, Disha</h2>
+  </div>
+  <div class="reasons-grid">
+
+    <div class="reason-card reveal">
+      <div class="reason-icon">
+        <!-- doodle sun/smile -->
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="18" fill="#FFD97D" stroke="#E8A800" stroke-width="2.5"/>
+          <circle cx="26" cy="28" r="3" fill="#3D2352"/>
+          <circle cx="38" cy="28" r="3" fill="#3D2352"/>
+          <circle cx="27" cy="27" r="1" fill="white"/>
+          <circle cx="39" cy="27" r="1" fill="white"/>
+          <path d="M25 36 Q32 43 39 36" stroke="#3D2352" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <line x1="32" y1="8"  x2="32" y2="12" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="32" y1="52" x2="32" y2="56" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="8"  y1="32" x2="12" y2="32" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="52" y1="32" x2="56" y2="32" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="16" x2="19" y2="19" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="45" y1="45" x2="48" y2="48" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="48" y1="16" x2="45" y2="19" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="16" y1="48" x2="19" y2="45" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Your smile</h3>
+      <p>The way you smile can turn the gloomiest day into pure sunshine — and I can't help but smile back every single time.</p>
+    </div>
+
+    <div class="reason-card reveal">
+      <div class="reason-icon">
+        <!-- doodle star/sparkle -->
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <polygon points="32,8 36,26 55,26 40,37 46,56 32,44 18,56 24,37 9,26 28,26" fill="#EAD7FF" stroke="#C49BE8" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="32" cy="32" r="6" fill="#C49BE8"/>
+          <circle cx="32" cy="30" r="2" fill="white" opacity="0.8"/>
+        </svg>
+      </div>
+      <h3>Your kindness</h3>
+      <p>You carry a warmth that makes everyone around you feel seen, heard, and safe. That's truly rare and beautiful.</p>
+    </div>
+
+    <div class="reason-card reveal">
+      <div class="reason-icon">
+        <!-- doodle music/laugh notes -->
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <ellipse cx="20" cy="46" rx="8" ry="6" fill="#C3F0DC" stroke="#4DB88C" stroke-width="2"/>
+          <ellipse cx="44" cy="38" rx="8" ry="6" fill="#C3F0DC" stroke="#4DB88C" stroke-width="2"/>
+          <line x1="28" y1="46" x2="28" y2="18" stroke="#4DB88C" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="52" y1="38" x2="52" y2="10" stroke="#4DB88C" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M28 18 L52 10" stroke="#4DB88C" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="40" cy="14" r="3" fill="#FFD97D" stroke="#E8A800" stroke-width="1.5"/>
+          <circle cx="50" cy="8" r="2" fill="#FFB3C6" stroke="#FF9DC2" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Your laugh</h3>
+      <p>Your laugh is my favourite sound in the entire world. I'd do anything just to hear it again and again.</p>
+    </div>
+
+    <div class="reason-card reveal">
+      <div class="reason-icon">
+        <!-- doodle brain/mind lightbulb -->
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <path d="M32 14C22 14 15 21 15 30C15 37 19 42 26 44V50H38V44C45 42 49 37 49 30C49 21 42 14 32 14Z" fill="#CBE8FF" stroke="#6BA8E8" stroke-width="2.5"/>
+          <line x1="26" y1="50" x2="38" y2="50" stroke="#6BA8E8" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="27" y1="54" x2="37" y2="54" stroke="#6BA8E8" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M28 28 Q32 22 36 28" stroke="#3D2352" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <line x1="32" y1="10" x2="32" y2="6"  stroke="#FFD97D" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="20" y1="14" x2="17" y2="11" stroke="#FFD97D" stroke-width="2" stroke-linecap="round"/>
+          <line x1="44" y1="14" x2="47" y2="11" stroke="#FFD97D" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Your mind</h3>
+      <p>The way you think, the way you see the world — it fascinates me endlessly. I could talk to you forever.</p>
+    </div>
+
+    <div class="reason-card reveal">
+      <div class="reason-icon">
+        <!-- doodle heart with sparkles -->
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <path d="M32 52C32 52 10 38 10 23C10 16.4 15.4 11 22 11C26 11 29.5 13 32 16C34.5 13 38 11 42 11C48.6 11 54 16.4 54 23C54 38 32 52 32 52Z" fill="#FFB3C6" stroke="#FF6BA8" stroke-width="2.5"/>
+          <path d="M18 20C18 17.8 19.8 16 22 16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="10" cy="10" r="3" fill="#FFD97D" stroke="#E8A800" stroke-width="1.5"/>
+          <line x1="10" y1="5"  x2="10" y2="3"  stroke="#E8A800" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="15" y1="10" x2="17" y2="10" stroke="#E8A800" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="13" y1="7"  x2="14" y2="6"  stroke="#E8A800" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="54" cy="54" r="3" fill="#EAD7FF" stroke="#C49BE8" stroke-width="1.5"/>
+          <line x1="54" y1="59" x2="54" y2="61" stroke="#C49BE8" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="49" y1="54" x2="47" y2="54" stroke="#C49BE8" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="51" y1="57" x2="50" y2="58" stroke="#C49BE8" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Your heart</h3>
+      <p>You love deeply and genuinely. I've never met anyone as caring as you, and that means the world to me.</p>
+    </div>
+
+    <div class="reason-card reveal">
+      <div class="reason-icon">
+        <!-- doodle butterfly -->
+        <svg width="64" height="64" viewBox="0 0 64 64">
+          <ellipse cx="20" cy="22" rx="14" ry="12" fill="#EAD7FF" stroke="#C49BE8" stroke-width="2.5"/>
+          <ellipse cx="44" cy="22" rx="14" ry="12" fill="#EAD7FF" stroke="#C49BE8" stroke-width="2.5"/>
+          <ellipse cx="22" cy="40" rx="10" ry="8"  fill="#FFD6E0" stroke="#FF9DC2" stroke-width="2.5"/>
+          <ellipse cx="42" cy="40" rx="10" ry="8"  fill="#FFD6E0" stroke="#FF9DC2" stroke-width="2.5"/>
+          <ellipse cx="32" cy="32" rx="4"  ry="10" fill="#C9A8E0" stroke="#9B6BC9" stroke-width="2"/>
+          <circle cx="18" cy="20" r="3" fill="#FFD97D" opacity="0.7"/>
+          <circle cx="46" cy="20" r="3" fill="#FFD97D" opacity="0.7"/>
+          <path d="M30 24 Q32 16 34 24" stroke="#9B6BC9" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Just… you</h3>
+      <p>Every little thing — your quirks, your dreams, your everything — makes you perfectly, wonderfully you.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── LETTER ── -->
+<section id="letter">
+  <div class="header-group">
+    <p class="sec-eyebrow reveal">✦ straight from the heart ✦</p>
+    <h2 class="sec-title reveal">A letter from Kush</h2>
+  </div>
+  <div class="letter-wrap reveal">
+    <div class="letter-envelope">
+      <div class="letter-lines"></div>
+      <div class="letter-seal">
+        <!-- doodle envelope seal -->
+        <svg width="54" height="54" viewBox="0 0 54 54">
+          <circle cx="27" cy="27" r="22" fill="#FFD6E0" stroke="#FF9DC2" stroke-width="3" stroke-dasharray="4 3"/>
+          <path d="M27 38C27 38 14 30 14 21A7 7 0 0 1 21 14C23.8 14 26 15.4 27 17.5C28 15.4 30.2 14 33 14A7 7 0 0 1 40 21C40 30 27 38 27 38Z" fill="#FF9DC2" stroke="#FF6BA8" stroke-width="2"/>
+        </svg>
+      </div>
+      <p class="letter-text">
+        <span class="dear">My dearest Disha,</span>
+        I've been holding these words close to my heart for a while now, afraid to let them out — but they deserve to be heard.<br><br>
+        Every moment I've spent near you has felt like finding a piece I didn't know I was missing. You make ordinary days feel like something out of a daydream.<br><br>
+        I think about you in the quiet moments — a song that reminds me of you, a sunset I wish we could share, a silly thing I know would make you laugh.<br><br>
+        You deserve someone who adores every part of you. And Disha, I do. Every laugh, every thought, every dream of yours.<br><br>
+        So here I am, heart in hand, hoping you'll let me be your person.
+        <span class="sign-off">
+          With everything I have,<br>
+          — Kush
+          <svg style="vertical-align:middle;margin-left:6px" width="28" height="28" viewBox="0 0 28 28">
+            <path d="M14 24C14 24 4 17 4 10.5A5.5 5.5 0 0 1 9.5 5C11.4 5 13.1 5.9 14 7.2C14.9 5.9 16.6 5 18.5 5A5.5 5.5 0 0 1 24 10.5C24 17 14 24 14 24Z" fill="#FF9DC2" stroke="#FF6BA8" stroke-width="1.5"/>
+          </svg>
+        </span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROPOSAL ── -->
+<section id="proposal">
+  <div class="proposal-wrap">
+    <div class="header-group">
+      <p class="sec-eyebrow reveal">✦ the big moment ✦</p>
+    </div>
+
+    <!-- doodle ring -->
+    <div class="reveal" style="animation:questionPop 3s ease-in-out infinite">
+      <svg width="clamp(80px,20vw,120px)" height="clamp(80px,20vw,120px)" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="32" fill="none" stroke="#FFD97D" stroke-width="10"/>
+        <circle cx="60" cy="60" r="32" fill="none" stroke="#E8A800" stroke-width="3" stroke-dasharray="200" stroke-dashoffset="50" opacity="0.5"/>
+        <!-- gem -->
+        <polygon points="60,18 54,28 60,35 66,28" fill="#CBE8FF" stroke="#6BA8E8" stroke-width="2"/>
+        <polygon points="60,18 54,28 60,22" fill="white" opacity="0.6"/>
+        <line x1="54" y1="28" x2="66" y2="28" stroke="#6BA8E8" stroke-width="1.5"/>
+        <!-- sparkles -->
+        <circle cx="95" cy="25" r="4" fill="#FFD97D" stroke="#E8A800" stroke-width="1.5"/>
+        <line x1="95" y1="18" x2="95" y2="15" stroke="#E8A800" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="102" y1="25" x2="105" y2="25" stroke="#E8A800" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="98" y1="20" x2="100" y2="18" stroke="#E8A800" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="20" cy="90" r="3" fill="#EAD7FF" stroke="#C49BE8" stroke-width="1.5"/>
+        <line x1="20" y1="83" x2="20" y2="81" stroke="#C49BE8" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="27" y1="90" x2="29" y2="90" stroke="#C49BE8" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <p class="big-question reveal">Disha, will you<br>be mine?</p>
+    <p class="proposal-sub reveal">I promise adventures, laughter,<br>and a love that never stops blooming</p>
+
+    <div class="btns-row reveal">
+      <button class="btn-yes" id="btnYes" onclick="sayYes()">
+        <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 21C12 21 3 14.5 3 8.5A5.5 5.5 0 0 1 8.5 3C10.4 3 12.1 3.9 13 5.2 13.9 3.9 15.6 3 17.5 3A5.5 5.5 0 0 1 23 8.5C23 14.5 12 21 12 21Z" fill="white"/></svg>
+        Yes!! Absolutely!!
+      </button>
+      <button class="btn-no" id="btnNo" onmouseover="runAway(this)" ontouchstart="runAway(this)">
+        <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#EAD7FF" stroke="#C49BE8" stroke-width="2"/><path d="M9 9l6 6M15 9l-6 6" stroke="#9B6BC9" stroke-width="2" stroke-linecap="round"/></svg>
+        Maybe no?
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with
+  <svg style="vertical-align:middle;display:inline" width="22" height="22" viewBox="0 0 24 24"><path d="M12 21C12 21 3 14.5 3 8.5A5.5 5.5 0 0 1 8.5 3C10.4 3 12.1 3.9 13 5.2 13.9 3.9 15.6 3 17.5 3A5.5 5.5 0 0 1 23 8.5C23 14.5 12 21 12 21Z" fill="#FF9DC2" stroke="#FF6BA8" stroke-width="1.5"/></svg>
+  by Kush — every pixel, every word, every doodle — just for Disha.
+</footer>
+
+<!-- YES OVERLAY -->
+<div id="yes-overlay">
+  <div class="reveal visible" style="margin-bottom:1rem">
+    <svg width="clamp(80px,20vw,110px)" height="clamp(80px,20vw,110px)" viewBox="0 0 110 110">
+      <path d="M55 95C55 95 15 72 15 42A20 20 0 0 1 35 22C43 22 50 26 55 32C60 26 67 22 75 22A20 20 0 0 1 95 42C95 72 55 95 55 95Z" fill="#FF9DC2" stroke="#FF6BA8" stroke-width="3"/>
+      <path d="M30 36C30 30 34 26 40 26" stroke="white" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    </svg>
+  </div>
+  <h2 class="yes-big">She said YES!! 🎉</h2>
+  <p class="yes-sub">Kush is the luckiest person alive<br>Disha, you just made everything perfect</p>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.5rem">
+    <!-- doodle celebration icons -->
+    <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="12" fill="#FFD97D" stroke="#E8A800" stroke-width="2.5"/><ellipse cx="24" cy="10" rx="4" ry="6" fill="#FFB3C6" stroke="#FF9DC2" stroke-width="1.5"/><ellipse cx="24" cy="38" rx="4" ry="6" fill="#FFB3C6" stroke="#FF9DC2" stroke-width="1.5"/><ellipse cx="10" cy="24" rx="6" ry="4" fill="#FFB3C6" stroke="#FF9DC2" stroke-width="1.5"/><ellipse cx="38" cy="24" rx="6" ry="4" fill="#FFB3C6" stroke="#FF9DC2" stroke-width="1.5"/></svg>
+    <svg width="48" height="48" viewBox="0 0 48 48"><polygon points="24,4 28,20 44,20 31,29 36,45 24,35 12,45 17,29 4,20 20,20" fill="#EAD7FF" stroke="#C49BE8" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#C49BE8"/></svg>
+    <svg width="48" height="48" viewBox="0 0 48 48"><path d="M24 40C24 40 8 29 8 18A8 8 0 0 1 16 10C19.5 10 22.5 11.8 24 14.5 25.5 11.8 28.5 10 32 10A8 8 0 0 1 40 18C40 29 24 40 24 40Z" fill="#FFB3C6" stroke="#FF6BA8" stroke-width="2.5"/></svg>
+    <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="#C3F0DC" stroke="#4DB88C" stroke-width="2.5"/><path d="M17 24l5 5 9-9" stroke="#4DB88C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <button class="btn-close" onclick="closeYes()">Back to our world</button>
+</div>
+
+<script>
+/* ── DOODLE CANVAS ── */
+const cnv = document.getElementById('doodle-bg');
+const ctx = cnv.getContext('2d');
+function resize(){ cnv.width=window.innerWidth; cnv.height=window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+const syms = ['♡','✿','★','☁','✦','~','∞','°','❀','⊹','꩜','✾'];
+const cols = ['#FFACC7','#C9A8E0','#FFD6E0','#C3F0DC','#CBE8FF','#FFE8D6','#EAD7FF','#FFD97D'];
+const doodles = Array.from({length:55},()=>({
+  x: Math.random()*window.innerWidth,
+  y: Math.random()*window.innerHeight,
+  sym: syms[Math.floor(Math.random()*syms.length)],
+  col: cols[Math.floor(Math.random()*cols.length)],
+  size: 10+Math.random()*20,
+  speed: 0.12+Math.random()*0.28,
+  drift: (Math.random()-0.5)*0.35,
+  phase: Math.random()*Math.PI*2,
+  rot: 0, rotSpeed: (Math.random()-0.5)*0.012
+}));
+
+let tick=0;
+(function animate(){
+  ctx.clearRect(0,0,cnv.width,cnv.height);
+  tick+=0.01;
+  doodles.forEach(d=>{
+    d.y-=d.speed; d.x+=d.drift; d.rot+=d.rotSpeed;
+    if(d.y<-50){d.y=cnv.height+50;d.x=Math.random()*cnv.width;}
+    if(d.x<-50)d.x=cnv.width+50;
+    if(d.x>cnv.width+50)d.x=-50;
+    const a=0.08+0.06*Math.sin(tick+d.phase);
+    ctx.save();
+    ctx.translate(d.x,d.y); ctx.rotate(d.rot);
+    ctx.globalAlpha=a; ctx.fillStyle=d.col;
+    ctx.font=`${d.size}px serif`;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(d.sym,0,0); ctx.restore();
+  });
+  requestAnimationFrame(animate);
+})();
+
+/* ── NAV ── */
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('nav') && !e.target.closest('#mobileMenu'))
+    document.getElementById('mobileMenu').classList.remove('open');
+});
+
+/* ── HERO MOUSE PARALLAX ── */
+const heroScene = document.querySelector('.hero-scene');
+document.addEventListener('mousemove',e=>{
+  if(!heroScene) return;
+  const cx=window.innerWidth/2, cy=window.innerHeight/2;
+  const dx=(e.clientX-cx)/cx, dy=(e.clientY-cy)/cy;
+  heroScene.style.transform=`rotateX(${-dy*5}deg) rotateY(${dx*5}deg)`;
+});
+
+/* ── GYRO PARALLAX (mobile) ── */
+if(window.DeviceOrientationEvent){
+  window.addEventListener('deviceorientation',e=>{
+    if(!heroScene||e.beta===null) return;
+    const rx = Math.max(-8, Math.min(8, (e.beta-45)/5));
+    const ry = Math.max(-8, Math.min(8, e.gamma/5));
+    heroScene.style.transform=`rotateX(${-rx}deg) rotateY(${ry}deg)`;
+  });
+}
+
+/* ── CARD 3D TILT ── */
+document.querySelectorAll('.reason-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`translateY(-10px) rotateX(${-y*14}deg) rotateY(${x*14}deg) scale(1.04)`;
+  });
+  card.addEventListener('mouseleave',()=>{ card.style.transform=''; });
+  /* touch tilt */
+  card.addEventListener('touchstart',e=>{
+    const t=e.touches[0], r=card.getBoundingClientRect();
+    const x=(t.clientX-r.left)/r.width-0.5;
+    const y=(t.clientY-r.top)/r.height-0.5;
+    card.style.transform=`translateY(-6px) rotateX(${-y*8}deg) rotateY(${x*8}deg) scale(1.02)`;
+  },{passive:true});
+  card.addEventListener('touchend',()=>{ card.style.transform=''; },{passive:true});
+});
+
+/* ── SCROLL REVEAL ── */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach((en,i)=>{
+    if(en.isIntersecting)
+      setTimeout(()=>en.target.classList.add('visible'), i*90);
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ── FLOATING HEARTS ── */
+function spawnHearts(x,y,count=5){
+  const items=['♡','✿','★','✦'];
+  const cols2=['#FF9DC2','#C9A8E0','#FFD97D','#C3F0DC','#CBE8FF'];
+  for(let i=0;i<count;i++){
+    const d=document.createElement('div');
+    d.className='float-h';
+    d.style.cssText=`
+      left:${x+(Math.random()-0.5)*70}px;
+      top:${y+(Math.random()-0.5)*30}px;
+      color:${cols2[Math.floor(Math.random()*cols2.length)]};
+      font-size:${1+Math.random()*0.8}rem;
+      animation-duration:${2.5+Math.random()*2}s;
+      font-family:serif;
+    `;
+    d.textContent=items[Math.floor(Math.random()*items.length)];
+    document.body.appendChild(d);
+    setTimeout(()=>d.remove(),5000);
+  }
+}
+document.addEventListener('click',e=>spawnHearts(e.clientX,e.clientY,5));
+document.addEventListener('touchstart',e=>{
+  const t=e.touches[0];
+  spawnHearts(t.clientX,t.clientY,3);
+},{passive:true});
+
+/* ── STAR TRAIL (desktop only) ── */
+if(window.matchMedia('(pointer:fine)').matches){
+  document.addEventListener('mousemove',e=>{
+    if(Math.random()>0.25) return;
+    const s=document.createElement('div');
+    s.className='star-trail';
+    const sz=4+Math.random()*6;
+    const hue=Math.random()*60+300;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX}px;top:${e.clientY}px;
+      background:hsl(${hue},80%,75%);animation-duration:${0.5+Math.random()*0.4}s;`;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1000);
+  });
+}
+
+/* ── YES / NO ── */
+function sayYes(){
+  document.getElementById('yes-overlay').classList.add('show');
+  for(let i=0;i<40;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div');
+      h.className='float-h';
+      const items2=['♡','✿','★','✦','✾'];
+      const cols3=['#FF9DC2','#C9A8E0','#FFD97D','#C3F0DC','#FF6BA8'];
+      h.style.cssText=`
+        left:${Math.random()*100}vw; top:100vh;
+        color:${cols3[Math.floor(Math.random()*cols3.length)]};
+        font-size:${1.2+Math.random()*1.8}rem;
+        animation-duration:${3+Math.random()*3}s;
+        font-family:serif;
+      `;
+      h.textContent=items2[Math.floor(Math.random()*items2.length)];
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),8000);
+    },i*100);
+  }
+}
+
+function closeYes(){
+  document.getElementById('yes-overlay').classList.remove('show');
+}
+
+let noX=null, noY=null;
+function runAway(btn){
+  const pad=20;
+  const bw=btn.offsetWidth, bh=btn.offsetHeight;
+  const maxX=window.innerWidth-bw-pad;
+  const maxY=window.innerHeight-bh-pad;
+  btn.style.position='fixed';
+  btn.style.zIndex='300';
+  btn.style.transition='left 0.3s cubic-bezier(0.34,1.56,0.64,1), top 0.3s cubic-bezier(0.34,1.56,0.64,1)';
+  noX = Math.max(pad, Math.min(maxX, Math.random()*maxX));
+  noY = Math.max(pad, Math.min(maxY, Math.random()*maxY));
+  btn.style.left=noX+'px';
+  btn.style.top=noY+'px';
+}
+</script>
+</body>
+</html>
